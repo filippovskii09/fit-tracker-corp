@@ -1,83 +1,52 @@
 # Fit Tracker Corp
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Node](https://img.shields.io/badge/node-v20%2B-green.svg)
-![NestJS](https://img.shields.io/badge/backend-NestJS-red.svg)
-![Docker](https://img.shields.io/badge/docker-ready-blue)
+React/Vite frontend, NestJS API, and PostgreSQL.
 
-A comprehensive fitness tracking solution designed to help users log workouts, monitor progress, and analyze historical data. Built with scalability and code quality in mind, using a modern Monorepo architecture.
+## Prerequisites
 
-## Tech Stack
+- Git and Docker with Docker Compose v2.
+- On Windows, install [Docker Desktop with WSL 2](https://docs.docker.com/desktop/setup/install/windows-install/). In PowerShell, run `winget install --id Docker.DockerDesktop --exact`. If WSL is missing, run `wsl --install --no-distribution` in an administrator PowerShell and restart if prompted. For an outdated WSL, run `wsl --update`. Start Docker Desktop and wait for `docker info` to succeed.
+- For a terminal-only setup in Ubuntu 24.04 on WSL 2, run `sudo apt update`, `sudo apt install -y docker.io docker-compose-v2`, and `sudo systemctl enable --now docker`. Run the Bash commands below from the repository root in Ubuntu, using `sudo` for Docker commands if needed.
+- Node.js and Make are optional for the Compose workflow.
 
-This project uses a robust set of tools to ensure performance, reliability, and developer experience.
+## Run locally
 
-- **Backend:** [NestJS](https://nestjs.com/) (Node.js framework), TypeScript
-- **Database:** PostgreSQL, TypeORM
-- **Infrastructure:** Docker, Docker Compose
-- **Quality Assurance:** Jest (Testing), ESLint (Linting), Prettier (Formatting)
-- **Git Hooks:** Husky, Lint-staged (Ensures no bad code is committed)
-- **Orchestration:** Makefile
+For a fresh checkout:
 
-## Project Structure
-
-The project follows a **Monorepo** structure to manage multiple services and tooling centrally.
-
-```
-├── backend/           # NestJS API application
-│   ├── src/           # Source code
-│   └── Dockerfile     # Backend container config
-├── node_modules/      # Root dependencies (Husky, etc.)
-├── docker-compose.yml # Infrastructure orchestration
-├── makefile           # Shortcut commands
-└── README.md          # Project documentation
+```sh
+git clone https://github.com/filippovskii09/fit-tracker-corp.git
+cd fit-tracker-corp
 ```
 
-## Getting Started
+From the repository root, create the backend env file if it is missing.
 
-Follow these steps to get the project running on your local machine.
+**PowerShell**
 
-### Installation
-
-1. Clone the repository
-
-```
-git clone
+```powershell
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 ```
 
-2. Environment Setup. Create .env file in the backend directory. You can copy the example file:
+**Bash**
 
-```
-cp backend/.env.example backend/.env
-```
-Note: The default settings in .env.example are compatible with Docker Compose setup.
-
-3. Install Dependencies
-
-```
-make install
+```bash
+test -f backend/.env || cp backend/.env.example backend/.env
 ```
 
-### Running the Application
+Run from either shell:
 
-1. Build and Start:
-
-```
-make build
-```
-
-2. Access the API
-
-```
-http://localhost:3000/api/v1
+```sh
+docker compose up -d --build --wait
+docker compose exec -T backend npm run migration:run
+docker compose exec -T backend npm run seed
+docker compose ps
 ```
 
-### Useful Commands
+- Frontend at <http://localhost:3001>.
+- Verify the API and database at <http://localhost:3000/api/v1/exercises>. Expect HTTP 200 with a JSON array.
+- If startup fails, run `docker compose logs --tail=100`.
+- Run `docker compose down` to stop the stack and keep the PostgreSQL volume.
 
-Command | Description
---- | ---	
-make install | Installs dependencies for root and backend
-make build | Rebuilds Docker images and starts containers
-make up | Starts containers in detached mode
-make down | Stops and removes containers
-npm run test | Runs unit tests (inside backend folder)
-npm run lint | Checks code style (inside backend folder)
+## Repository guide
+
+- `frontend/` contains the React app. `backend/` contains the API and migrations.
+- AI agents start with [AGENTS.md](AGENTS.md).
