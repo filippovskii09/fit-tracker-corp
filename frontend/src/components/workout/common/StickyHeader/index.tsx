@@ -1,7 +1,7 @@
 import { IoMdArrowBack } from 'react-icons/io';
 import { useNavigate } from 'react-router-dom';
 
-import { DICTIONARY } from '@locales';
+import { useDictionary, useLocale } from '@locales';
 import type { IStickyHeaderProps } from './types';
 
 export const StickyHeader = ({
@@ -14,7 +14,10 @@ export const StickyHeader = ({
 }: IStickyHeaderProps) => {
   const navigate = useNavigate();
 
-  const { create } = DICTIONARY.workout;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const { create } = dictionary.workout;
+  const workoutDate = new Date(date);
 
   return (
     <div className="sticky top-0 z-20 flex items-center gap-4 border-b border-white/5 bg-main/80 px-5 py-5 backdrop-blur-md">
@@ -38,7 +41,12 @@ export const StickyHeader = ({
         />
 
         <div className="mt-1 text-sm font-mono text-primary">
-          {new Date(date).toDateString()}
+          {locale === 'uk' && Number.isFinite(workoutDate.getTime())
+            ? new Intl.DateTimeFormat('uk', {
+                dateStyle: 'full',
+                timeZone: 'UTC',
+              }).format(workoutDate)
+            : workoutDate.toDateString()}
         </div>
         {nameError ? (
           <div className="mt-1 text-sm text-red-400">{nameError}</div>

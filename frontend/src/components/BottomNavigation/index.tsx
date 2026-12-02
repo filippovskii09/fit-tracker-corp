@@ -1,4 +1,4 @@
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import { NavigationItem } from './components';
 import {
   FALLBACK_VARIANT,
@@ -11,6 +11,7 @@ import type { IBottomNavigationProps, SupportedItemCount } from './types';
 export type * from './types';
 
 export const BottomNavigation = ({ items }: IBottomNavigationProps) => {
+  const dictionary = useDictionary();
   if (
     process.env.NODE_ENV !== 'production' &&
     (items.length < MIN_ITEMS || items.length > MAX_ITEMS)
@@ -25,7 +26,7 @@ export const BottomNavigation = ({ items }: IBottomNavigationProps) => {
 
   return (
     <nav
-      aria-label={DICTIONARY.navigation.ariaLabel}
+      aria-label={dictionary.navigation.ariaLabel}
       className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-112 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
     >
       <div

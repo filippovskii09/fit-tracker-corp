@@ -1,6 +1,7 @@
-import { Box, Typography, Chip, TextField } from '@mui/material';
+import { Box, Typography, Chip } from '@mui/material';
 
 import { BaseAutocomplete } from '@ui';
+import { getExerciseName, getMuscleGroup, useLocale } from '@locales';
 import type { IExerciseSelectProps } from './types';
 import { useGetAllExercises } from './queries';
 
@@ -9,17 +10,23 @@ export const ExerciseSelect = ({
   disabled,
 }: IExerciseSelectProps) => {
   const { data: exercises = [], isLoading } = useGetAllExercises();
+  const { locale } = useLocale();
   return (
     <BaseAutocomplete
       disabled={disabled || isLoading}
       options={exercises}
-      getOptionLabel={(option) => option.name}
+      getOptionLabel={(option) => getExerciseName(option, locale)}
+      getOptionKey={(option) => option.id}
       filterOptions={(options, state) => {
         const inputValue = state.inputValue.toLowerCase();
         return options.filter(
           (option) =>
-            option.name.toLowerCase().includes(inputValue) ||
-            option.muscleGroup.toLowerCase().includes(inputValue),
+            getExerciseName(option, locale)
+              .toLowerCase()
+              .includes(inputValue) ||
+            getMuscleGroup(option.muscleGroup, locale)
+              .toLowerCase()
+              .includes(inputValue),
         );
       }}
       renderOption={(props, option) => {
@@ -37,10 +44,10 @@ export const ExerciseSelect = ({
               alignItems="center"
             >
               <Typography variant="body1" color="textPrimary">
-                {option.name}
+                {getExerciseName(option, locale)}
               </Typography>
               <Chip
-                label={option.muscleGroup}
+                label={getMuscleGroup(option.muscleGroup, locale)}
                 size="small"
                 sx={{
                   backgroundColor: 'var(--color-accent-soft)',
@@ -59,8 +66,7 @@ export const ExerciseSelect = ({
         }
       }}
       loading={isLoading}
-      itemType="Find Exercise"
-      renderInput={(params) => <TextField {...params} />}
+      label={locale === 'uk' ? 'Знайти вправу' : 'Find Exercise'}
     />
   );
 };

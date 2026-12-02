@@ -5,11 +5,11 @@ import toast from 'react-hot-toast';
 import { clearCachedWorkouts, getErrorMessage } from '@utils';
 import { BaseButton, BaseInput } from '@ui';
 import { APP_ROUTES } from '@constants';
-import { DICTIONARY } from '@locales';
+import { RevalidateOnLocaleChange, useDictionary, useLocale } from '@locales';
 import { useSignin } from '../../queries';
 import {
   SigninInitialValues,
-  SigninSchema,
+  createSigninSchema,
   type SigninInitialValuesType,
 } from '../../schemas';
 
@@ -17,8 +17,10 @@ export const SigninForm = () => {
   const navigate = useNavigate();
   const { mutate: signin, isPending } = useSignin();
 
-  const t = DICTIONARY.auth.login;
-  const f = DICTIONARY.auth.fields;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const t = dictionary.auth.login;
+  const f = dictionary.auth.fields;
 
   const handleSubmit = (values: SigninInitialValuesType) => {
     signin(values, {
@@ -29,7 +31,7 @@ export const SigninForm = () => {
         navigate(APP_ROUTES.DASHBOARD);
       },
       onError: (error) => {
-        toast.error(getErrorMessage(error));
+        toast.error(getErrorMessage(error, locale));
       },
     });
   };
@@ -37,11 +39,12 @@ export const SigninForm = () => {
   return (
     <Formik
       initialValues={SigninInitialValues}
-      validationSchema={SigninSchema}
+      validationSchema={createSigninSchema(dictionary.common.validation)}
       onSubmit={handleSubmit}
     >
       {({ isValid, dirty }) => (
         <Form>
+          <RevalidateOnLocaleChange />
           <Field
             name="email"
             label={f.email.label}

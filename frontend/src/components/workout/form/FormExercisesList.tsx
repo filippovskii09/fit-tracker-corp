@@ -2,7 +2,7 @@ import { FieldArray, useFormikContext } from 'formik';
 import { useCallback } from 'react';
 
 import { ExerciseSelect } from '@components';
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import type {
   CreateWorkoutFormValues,
   ExerciseInfoResponse,
@@ -12,7 +12,8 @@ import { FormExerciseCard } from './FormExerciseCard';
 
 export const FormExercisesList = () => {
   const { values } = useFormikContext<CreateWorkoutFormValues>();
-  const { create } = DICTIONARY.workout;
+  const dictionary = useDictionary();
+  const { create } = dictionary.workout;
 
   // remove creating anonim function from return block
   const handleSelect = useCallback(
@@ -20,6 +21,7 @@ export const FormExercisesList = () => {
       push({
         exerciseId: exercise.id,
         name: exercise.name,
+        nameTranslations: exercise.nameTranslations,
         muscleGroup: exercise.muscleGroup,
         sets: [{ weight: 0, reps: 1, order: 1, isCompleted: false }],
       });

@@ -30,3 +30,34 @@ export const SEO = {
       'Review saved workout details, including exercises, sets, reps, and weights from your training history.',
   },
 } as const;
+
+export const ukrainianSeo: Record<
+  keyof typeof SEO,
+  { title: string; description: string }
+> = {
+  signin: {
+    title: 'Вхід | Fit Tracker Corp',
+    description: 'Увійдіть, щоб відкрити календар і стежити за прогресом.',
+  },
+  register: {
+    title: 'Реєстрація | Fit Tracker Corp',
+    description: 'Створіть обліковий запис, щоб записувати тренування.',
+  },
+  dashboard: {
+    title: 'Календар тренувань | Fit Tracker Corp',
+    description: 'Переглядайте календар і вибирайте дати тренувань.',
+  },
+  createWorkout: {
+    title: 'Створення тренування | Fit Tracker Corp',
+    description:
+      'Додайте вправи, підходи та повторення і збережіть тренування.',
+  },
+  workouts: {
+    title: 'Тренування | Fit Tracker Corp',
+    description: 'Історія ваших тренувань.',
+  },
+  viewWorkout: {
+    title: 'Деталі тренування | Fit Tracker Corp',
+    description: 'Переглядайте вправи, підходи, повторення та вагу.',
+  },
+};

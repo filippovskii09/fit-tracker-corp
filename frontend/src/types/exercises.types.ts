@@ -13,6 +13,7 @@ enum MuscleGroup {
 export interface ExerciseInfoResponse {
   id: string;
   name: string;
+  nameTranslations?: { en: string; uk: string };
   muscleGroup: MuscleGroup;
 }
 
@@ -20,6 +21,7 @@ export interface IExercise {
   id?: string;
   exerciseId: string;
   name?: string;
+  nameTranslations?: ExerciseInfoResponse['nameTranslations'];
   order?: number;
   sets: ISet[];
   muscleGroup?: MuscleGroup;

@@ -7,6 +7,7 @@ import { ValidationMessages } from '@src/common/messages';
 import { ExerciseEntity } from './entities/exercise.entity';
 import { INITIAL_EXERCISES } from './data/initial-exercises';
 import { CreateExerciseDto } from './dto';
+import { withExerciseTranslations } from './exercise-localization';
 
 @Injectable()
 export class ExercisesService {
@@ -30,9 +31,16 @@ export class ExercisesService {
   }
 
   async findAll() {
-    return this.exerciseRepository.find({
+    const exercises = await this.exerciseRepository.find({
       order: { name: 'ASC' },
-      select: ['id', 'name', 'muscleGroup'],
+      select: ['id', 'name', 'muscleGroup', 'userId'],
+    });
+
+    return exercises.map((exercise) => {
+      const { id, name, muscleGroup, userId } = exercise;
+      return userId
+        ? { id, name, muscleGroup }
+        : withExerciseTranslations({ id, name, muscleGroup });
     });
   }
 

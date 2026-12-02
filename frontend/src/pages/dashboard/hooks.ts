@@ -2,14 +2,15 @@ import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { APP_ROUTES } from '@constants';
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import { toISODate } from '@utils';
 import type { SelectDate } from '@types';
 import { useGetWorkouts } from './queries';
 
 export const useDashboardPage = () => {
   const navigate = useNavigate();
-  const { WORKOUT_CREATE } = DICTIONARY.modals;
+  const dictionary = useDictionary();
+  const { WORKOUT_CREATE } = dictionary.modals;
   const { data } = useGetWorkouts();
   const [isCreateWorkoutModalOpen, setIsCreateWorkoutModalOpen] =
     useState<boolean>(false);

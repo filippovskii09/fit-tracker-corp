@@ -9,7 +9,6 @@ import { AppLayout, AuthLayout } from '@layouts';
 import { APP_ROUTES } from '@constants';
 import { GuestGuard, PrivateGuard } from './guards';
 import { LazyRoute } from './LazyRoute';
-import { SEO } from './constant';
 
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
 const CreateWorkoutPage = lazy(
@@ -40,7 +39,7 @@ export const routes: RouteObject[] = [
               <LazyRoute
                 component={RegisterPage}
                 path={APP_ROUTES.AUTH.REGISTER}
-                {...SEO.register}
+                seo="register"
               />
             ),
           },
@@ -50,7 +49,7 @@ export const routes: RouteObject[] = [
               <LazyRoute
                 component={SigninPage}
                 path={APP_ROUTES.AUTH.SIGNIN}
-                {...SEO.signin}
+                seo="signin"
               />
             ),
           },
@@ -73,7 +72,7 @@ export const routes: RouteObject[] = [
                 component={DashboardPage}
                 path={APP_ROUTES.DASHBOARD}
                 noIndex
-                {...SEO.dashboard}
+                seo="dashboard"
               />
             ),
           },
@@ -84,7 +83,7 @@ export const routes: RouteObject[] = [
                 component={WorkoutsPlaceholderPage}
                 path={APP_ROUTES.WORKOUTS.ROOT}
                 noIndex
-                {...SEO.workouts}
+                seo="workouts"
               />
             ),
           },
@@ -97,14 +96,14 @@ export const routes: RouteObject[] = [
             component={CreateWorkoutPage}
             path={APP_ROUTES.WORKOUTS.CREATE}
             noIndex
-            {...SEO.createWorkout}
+            seo="createWorkout"
           />
         ),
       },
       {
         path: `${APP_ROUTES.WORKOUTS.ROOT}/:id`,
         element: (
-          <LazyRoute component={ViewWorkoutPage} noIndex {...SEO.viewWorkout} />
+          <LazyRoute component={ViewWorkoutPage} noIndex seo="viewWorkout" />
         ),
       },
     ],

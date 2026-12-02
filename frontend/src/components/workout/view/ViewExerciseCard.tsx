@@ -2,12 +2,15 @@ import { Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
 import { IoIosArrowUp } from 'react-icons/io';
 
 import type { ISet } from '@types';
-import { DICTIONARY } from '@locales';
+import { getExerciseName, useDictionary, useLocale } from '@locales';
 import type { IViewExerciseCardProps } from '../types';
 
 export const ViewExerciseCard = ({ exercise }: IViewExerciseCardProps) => {
-  const workoutLocales = DICTIONARY.workout;
-  const exerciseName = exercise.exercise?.name || exercise.name;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const workoutLocales = dictionary.workout;
+  const exerciseName =
+    getExerciseName(exercise.exercise ?? exercise, locale) || exercise.name;
 
   // TODO: refactor accordion to custom component, it's too long with all the sx styles
   return (

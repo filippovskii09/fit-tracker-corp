@@ -1,11 +1,12 @@
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import type { ISubmitButtonBlockProps } from '../types';
 
 export const SubmitButtonBlock = ({
   isSubmitting,
   isValid,
 }: ISubmitButtonBlockProps) => {
-  const { create } = DICTIONARY.workout;
+  const dictionary = useDictionary();
+  const { create } = dictionary.workout;
   return (
     <div className="fixed bottom-0 left-0 right-0 z-10 bg-linear-to-t from-main via-surface to-transparent p-5 contain-layout">
       <button

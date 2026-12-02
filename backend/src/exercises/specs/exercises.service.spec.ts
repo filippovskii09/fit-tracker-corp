@@ -3,6 +3,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { ConflictException } from '@nestjs/common';
 
 import { ExercisesService } from '../exercises.service';
+import { EXERCISE_NAME_TRANSLATIONS } from '../data/exercise-name-translations';
 import { ExerciseEntity } from '../entities/exercise.entity';
 import { MuscleGroup } from '../enums';
 
@@ -69,6 +70,28 @@ describe('ExercisesService', () => {
 
       const result = await service.findAll();
       expect(result).toEqual(exercises);
+    });
+
+    it('returns both names for built-in exercises stored in either language', async () => {
+      const [en, uk] = EXERCISE_NAME_TRANSLATIONS[0];
+      const systemExercise = { id: 'system', muscleGroup: MuscleGroup.CHEST };
+      const customExercise = {
+        id: 'custom',
+        name: en,
+        muscleGroup: MuscleGroup.CHEST,
+      };
+
+      for (const name of [en, uk]) {
+        mockExerciseRepository.find.mockResolvedValue([
+          { ...systemExercise, name, userId: null },
+          { ...customExercise, userId: 'owner' },
+        ]);
+
+        await expect(service.findAll()).resolves.toEqual([
+          { ...systemExercise, name, nameTranslations: { en, uk } },
+          customExercise,
+        ]);
+      }
     });
   });
 

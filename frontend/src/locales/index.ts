@@ -1,17 +1,7 @@
-import {
-  authLocale,
-  calendarLocale,
-  commonLocale,
-  modalsLocales,
-  navigationLocale,
-  workoutLocales,
-} from './en';
-
-export const DICTIONARY = {
-  auth: authLocale,
-  common: commonLocale,
-  calendar: calendarLocale,
-  modals: modalsLocales,
-  navigation: navigationLocale,
-  workout: workoutLocales,
-} as const;
+export { DICTIONARY } from './dictionary';
+export type { AuthValidationMessages } from './dictionary';
+export { LocaleProvider } from './LocaleProvider';
+export { useDictionary, useLocale } from './locale-context';
+export type { Locale } from './locale-context';
+export { getExerciseName, getMuscleGroup } from './exercises';
+export { RevalidateOnLocaleChange } from './RevalidateOnLocaleChange';

@@ -1,13 +1,14 @@
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { CircularProgress } from '@mui/material';
 
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import { BaseModal } from '@ui';
 import { useDeleteWorkoutAction } from './hooks';
 
 export const DeleteWorkoutAction = () => {
-  const { remove } = DICTIONARY.workout;
-  const { WORKOUT_DELETE } = DICTIONARY.modals;
+  const dictionary = useDictionary();
+  const { remove } = dictionary.workout;
+  const { WORKOUT_DELETE } = dictionary.modals;
 
   const {
     isDeleteWorkoutModalOpen,

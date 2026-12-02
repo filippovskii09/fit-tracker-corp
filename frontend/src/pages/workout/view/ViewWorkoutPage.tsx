@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import {
   DeleteWorkoutAction,
   StickyHeader,
@@ -20,6 +20,7 @@ const ViewWorkoutPage = () => {
   const infoStyles =
     'w-full h-screen flex items-center justify-center text-center text-xl';
 
+  const dictionary = useDictionary();
   const { data, error, isLoading, isError } = useGetWorkoutById(id!);
 
   if (isLoading && !data) {
@@ -27,11 +28,11 @@ const ViewWorkoutPage = () => {
   }
 
   if (isError && isNotFoundError(error)) {
-    return <div className={infoStyles}>{DICTIONARY.workout.view.notFound}</div>;
+    return <div className={infoStyles}>{dictionary.workout.view.notFound}</div>;
   }
 
   if (isError) {
-    return <div className={infoStyles}>{DICTIONARY.workout.view.error}</div>;
+    return <div className={infoStyles}>{dictionary.workout.view.error}</div>;
   }
 
   if (!data) {

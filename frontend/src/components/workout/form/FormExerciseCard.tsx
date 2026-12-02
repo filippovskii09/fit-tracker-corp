@@ -3,7 +3,7 @@ import { IconButton } from '@mui/material';
 import { IoMdClose, IoMdAdd } from 'react-icons/io';
 
 import type { CreateWorkoutFormValues, ISet } from '@types';
-import { DICTIONARY } from '@locales';
+import { getExerciseName, useDictionary, useLocale } from '@locales';
 import type { IFormExerciseCardProps } from '../types';
 
 export const FormExerciseCard = ({
@@ -15,13 +15,17 @@ export const FormExerciseCard = ({
 
   const exercise = values.exercises[exerciseIndex];
   const sets = exercise.sets;
-  const workoutLocales = DICTIONARY.workout;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const workoutLocales = dictionary.workout;
 
   return (
     <div className="mb-5 rounded-3xl border border-white/5 bg-secondary p-5">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h3 className="text-xl font-bold text-white">{exercise.name}</h3>
+          <h3 className="text-xl font-bold text-white">
+            {getExerciseName(exercise, locale)}
+          </h3>
           <span className="text-sm text-text-soft">
             {sets?.length} {workoutLocales.sets}
           </span>
