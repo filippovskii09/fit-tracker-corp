@@ -33,7 +33,7 @@ describe('FormExerciseCard', () => {
         name: BENCH_PRESS_NAME,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(`1 ${workoutLocales.sets}`)).toBeInTheDocument();
+    expect(screen.getByText(workoutLocales.setCount(1))).toBeInTheDocument();
     expect(screen.getByDisplayValue(completedSet.weight)).toBeInTheDocument();
     expect(screen.getByDisplayValue(completedSet.reps)).toBeInTheDocument();
 
@@ -63,7 +63,7 @@ describe('FormExerciseCard', () => {
     );
 
     expect(
-      await screen.findByText(`2 ${workoutLocales.sets}`),
+      await screen.findByText(workoutLocales.setCount(2)),
     ).toBeInTheDocument();
 
     expect(screen.getAllByDisplayValue(completedSet.weight)).toHaveLength(2);
@@ -94,7 +94,7 @@ describe('FormExerciseCard', () => {
     );
 
     expect(
-      await screen.findByText(`1 ${workoutLocales.sets}`),
+      await screen.findByText(workoutLocales.setCount(1)),
     ).toBeInTheDocument();
 
     expect(screen.getByDisplayValue(0)).toBeInTheDocument();
@@ -122,7 +122,7 @@ describe('FormExerciseCard', () => {
     );
 
     expect(
-      await screen.findByText(`1 ${workoutLocales.sets}`),
+      await screen.findByText(workoutLocales.setCount(1)),
     ).toBeInTheDocument();
 
     expect(screen.queryByDisplayValue(extraSet.weight)).not.toBeInTheDocument();

@@ -10,8 +10,10 @@ import {
   SubmitButtonBlock,
 } from '@components';
 import { APP_ROUTES } from '@constants';
+import { RevalidateOnLocaleChange, useLocale } from '@locales';
 
 const CreateWorkoutPage = () => {
+  const { locale } = useLocale();
   const handleSubmit = useCreateWorkout();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -27,7 +29,7 @@ const CreateWorkoutPage = () => {
     <main>
       <Formik<CreateWorkoutFormValues>
         initialValues={initialValues}
-        validationSchema={createWorkoutSchema}
+        validationSchema={createWorkoutSchema(locale)}
         onSubmit={handleSubmit}
         validateOnMount
       >
@@ -40,6 +42,7 @@ const CreateWorkoutPage = () => {
           submitCount,
         }) => (
           <Form className="min-h-screen bg-main text-white pb-32">
+            <RevalidateOnLocaleChange />
             <StickyHeader
               name={values.name}
               date={date}

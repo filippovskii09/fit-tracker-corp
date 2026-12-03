@@ -6,6 +6,7 @@ import { ThemeProvider } from '@mui/material';
 import { Toaster } from 'react-hot-toast';
 
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from '@constants';
+import { LocaleProvider } from '@locales';
 import { router } from '@router';
 import { appTheme } from '@theme';
 
@@ -28,8 +29,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={appTheme}>
-        <RouterProvider router={router} />
-        <Toaster />
+        <LocaleProvider>
+          <RouterProvider router={router} />
+          <Toaster />
+        </LocaleProvider>
       </ThemeProvider>
     </QueryClientProvider>
   </StrictMode>,

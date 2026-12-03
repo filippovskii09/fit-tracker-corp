@@ -1,10 +1,11 @@
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import { APP_ROUTES } from '@constants';
 import { AuthPageHeader } from '@components';
 import { SigninForm } from './components';
 
 const SigninPage = () => {
-  const t = DICTIONARY.auth.login;
+  const dictionary = useDictionary();
+  const t = dictionary.auth.login;
 
   return (
     <main>

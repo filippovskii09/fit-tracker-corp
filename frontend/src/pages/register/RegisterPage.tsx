@@ -1,10 +1,11 @@
-import { DICTIONARY } from '@locales';
+import { useDictionary } from '@locales';
 import { APP_ROUTES } from '@constants';
 import { AuthPageHeader } from '@components';
 import { RegisterForm } from './components';
 
 const RegisterPage = () => {
-  const t = DICTIONARY.auth.register;
+  const dictionary = useDictionary();
+  const t = dictionary.auth.register;
 
   return (
     <main>

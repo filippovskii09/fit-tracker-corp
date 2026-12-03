@@ -4,6 +4,7 @@ export const workoutLocales = {
     error: 'Failed to save workout',
     titlePlaceholder: 'Workout Name...',
     addExercise: 'Add Exercise',
+    searchExercise: 'Find Exercise',
     buttonLoading: 'Saving...',
     submitButton: 'Finish Workout',
     addSet: 'Add another Set',
@@ -25,7 +26,7 @@ export const workoutLocales = {
   weight: 'Weight',
   reps: 'Reps',
   kg: 'kg',
-  sets: 'sets',
+  setCount: (count: number) => `${count} ${count === 1 ? 'set' : 'sets'}`,
   placeholder: {
     soon: 'Soon',
   },

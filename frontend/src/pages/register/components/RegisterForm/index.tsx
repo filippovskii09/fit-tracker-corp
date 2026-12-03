@@ -5,11 +5,11 @@ import toast from 'react-hot-toast';
 import { getErrorMessage } from '@utils';
 import { BaseButton, BaseInput } from '@ui';
 import { APP_ROUTES } from '@constants';
-import { DICTIONARY } from '@locales';
+import { RevalidateOnLocaleChange, useDictionary, useLocale } from '@locales';
 import { useRegister } from '../../queries';
 import {
   RegisterInitialValues,
-  RegisterSchema,
+  createRegisterSchema,
   type RegisterInitialValuesType,
 } from '../../schemas';
 
@@ -17,8 +17,10 @@ export const RegisterForm = () => {
   const navigate = useNavigate();
   const { mutate: register, isPending } = useRegister();
 
-  const t = DICTIONARY.auth.register;
-  const f = DICTIONARY.auth.fields;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const t = dictionary.auth.register;
+  const f = dictionary.auth.fields;
 
   const handleSubmit = (values: RegisterInitialValuesType) => {
     register(values, {
@@ -28,7 +30,7 @@ export const RegisterForm = () => {
       },
       onError: (error) => {
         console.log(error);
-        toast.error(getErrorMessage(error));
+        toast.error(getErrorMessage(error, locale));
       },
     });
   };
@@ -36,11 +38,12 @@ export const RegisterForm = () => {
   return (
     <Formik
       initialValues={RegisterInitialValues}
-      validationSchema={RegisterSchema}
+      validationSchema={createRegisterSchema(dictionary.common.validation)}
       onSubmit={handleSubmit}
     >
       {({ isValid, dirty }) => (
         <Form>
+          <RevalidateOnLocaleChange />
           <Field
             name="firstName"
             label={f.firstName.label}

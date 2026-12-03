@@ -37,7 +37,7 @@ describe('ViewExerciseCard', () => {
         name: BENCH_PRESS_NAME,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(`2 ${workoutLocales.sets}`)).toBeInTheDocument();
+    expect(screen.getByText(workoutLocales.setCount(2))).toBeInTheDocument();
     expect(screen.getByText(completedSet.weight)).toBeInTheDocument();
     expect(screen.getByText(completedSet.reps)).toBeInTheDocument();
     expect(screen.getAllByText(workoutLocales.weight)).toHaveLength(2);
@@ -58,7 +58,7 @@ describe('ViewExerciseCard', () => {
   it('should render zero sets when exercise has no sets', () => {
     render(<ViewExerciseCard exercise={createExercise({ sets: [] })} />, {});
 
-    expect(screen.getByText(`0 ${workoutLocales.sets}`)).toBeInTheDocument();
+    expect(screen.getByText(workoutLocales.setCount(0))).toBeInTheDocument();
     expect(screen.queryByText(workoutLocales.weight)).not.toBeInTheDocument();
     expect(screen.queryByText(workoutLocales.reps)).not.toBeInTheDocument();
     expect(screen.queryByText(workoutLocales.kg)).not.toBeInTheDocument();

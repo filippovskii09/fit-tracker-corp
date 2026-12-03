@@ -12,6 +12,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 
 import { appTheme } from '@theme';
+import { LocaleProvider } from '@locales';
 
 const createTestQueryClient = () =>
   new QueryClient({
@@ -24,13 +25,14 @@ const createTestQueryClient = () =>
 
 interface ExtendedRenderOptions extends Omit<RenderOptions, 'wrapper'> {
   route?: string;
+  withLocale?: boolean;
 }
 
 export const renderWithProviders = (
   ui: ReactElement,
   options: ExtendedRenderOptions,
 ) => {
-  const { route = '/', ...renderOptions } = options;
+  const { route = '/', withLocale = false, ...renderOptions } = options;
 
   const Wrapper = ({ children }: { children: ReactNode }) => {
     const queryClient = createTestQueryClient();
@@ -38,7 +40,13 @@ export const renderWithProviders = (
     return (
       <QueryClientProvider client={queryClient}>
         <ThemeProvider theme={appTheme}>
-          <MemoryRouter initialEntries={[route]}>{children}</MemoryRouter>
+          <MemoryRouter initialEntries={[route]}>
+            {withLocale ? (
+              <LocaleProvider>{children}</LocaleProvider>
+            ) : (
+              children
+            )}
+          </MemoryRouter>
         </ThemeProvider>
       </QueryClientProvider>
     );

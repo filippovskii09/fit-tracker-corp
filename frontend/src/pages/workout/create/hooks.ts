@@ -4,13 +4,15 @@ import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
 import { APP_ROUTES } from '@constants';
-import { DICTIONARY } from '@locales';
+import { useDictionary, useLocale } from '@locales';
 import type { CreateWorkoutFormValues, IExercise, ISet } from '@types';
 import { useCreateWorkoutQ } from '../queries';
 
 export const useCreateWorkout = () => {
   const navigate = useNavigate();
-  const { create } = DICTIONARY.workout;
+  const dictionary = useDictionary();
+  const { locale } = useLocale();
+  const { create } = dictionary.workout;
 
   const mutate = useCreateWorkoutQ();
 
@@ -39,10 +41,10 @@ export const useCreateWorkout = () => {
       navigate(APP_ROUTES.DASHBOARD);
     } catch (error: unknown) {
       const message = (error as AxiosError).response?.data;
-      const text = Array.isArray(message)
-        ? message[0]
-        : message || create.error;
-      toast.error(text);
+      const text = Array.isArray(message) ? message[0] : message;
+      toast.error(
+        locale === 'en' && typeof text === 'string' ? text : create.error,
+      );
     } finally {
       setSubmitting(false);
     }

@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { ResponseMessages } from '@src/common/messages';
+import { withExerciseTranslations } from '@src/exercises/exercise-localization';
 import { WorkoutEntity } from './entities';
 import { CreateWorkoutDto } from './dto';
 
@@ -64,7 +65,16 @@ export class WorkoutsService {
     if (!workout)
       throw new NotFoundException(ResponseMessages.Workout.NotFound);
 
-    return workout;
+    if (!workout.exercises) return workout;
+
+    return {
+      ...workout,
+      exercises: workout.exercises.map((entry) =>
+        entry.exercise
+          ? { ...entry, exercise: withExerciseTranslations(entry.exercise) }
+          : entry,
+      ),
+    };
   }
 
   async remove(id: string, userId: string) {

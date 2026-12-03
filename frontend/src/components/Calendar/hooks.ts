@@ -1,15 +1,20 @@
 import { useCallback, useMemo, useState } from 'react';
 
+import { useLocale } from '@locales';
 import type { WorkoutPreview } from '@types';
 import { MONTH_NAMES } from './constants';
 
 export const useCalendar = (workouts: WorkoutPreview[]) => {
+  const { locale } = useLocale();
   const now = useMemo(() => new Date(), []);
   const [viewDate, setViewDate] = useState(now);
 
   const year = viewDate.getFullYear();
   const currentMonthIndex = viewDate.getMonth();
-  const month = MONTH_NAMES[currentMonthIndex];
+  const month =
+    locale === 'uk'
+      ? new Intl.DateTimeFormat('uk', { month: 'long' }).format(viewDate)
+      : MONTH_NAMES[currentMonthIndex];
 
   const prevMonth = () => {
     setViewDate(
@@ -35,10 +40,10 @@ export const useCalendar = (workouts: WorkoutPreview[]) => {
     [daysInMonth],
   );
 
-  const indexOfFirstDayInMonth = useMemo(
-    () => new Date(year, currentMonthIndex, 1).getDay() + 1,
-    [year, currentMonthIndex],
-  );
+  const indexOfFirstDayInMonth = useMemo(() => {
+    const weekday = new Date(year, currentMonthIndex, 1).getDay();
+    return locale === 'uk' ? ((weekday + 6) % 7) + 1 : weekday + 1;
+  }, [year, currentMonthIndex, locale]);
 
   const backToday = () => {
     setViewDate(now);

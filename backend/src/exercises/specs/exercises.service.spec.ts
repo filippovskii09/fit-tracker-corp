@@ -3,6 +3,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { ConflictException } from '@nestjs/common';
 
 import { ExercisesService } from '../exercises.service';
+import { INITIAL_EXERCISES } from '../data/initial-exercises';
 import { ExerciseEntity } from '../entities/exercise.entity';
 import { MuscleGroup } from '../enums';
 
@@ -69,6 +70,81 @@ describe('ExercisesService', () => {
 
       const result = await service.findAll();
       expect(result).toEqual(exercises);
+    });
+
+    const benchPressNames = {
+      en: 'Barbell Bench Press',
+      uk: 'Жим штанги лежачи',
+    };
+
+    it.each(Object.values(benchPressNames))(
+      'returns the exact translations when the database stores %s',
+      async (name) => {
+        const systemExercise = { id: 'system', muscleGroup: MuscleGroup.CHEST };
+        mockExerciseRepository.find.mockResolvedValue([
+          { ...systemExercise, name, userId: null },
+        ]);
+
+        await expect(service.findAll()).resolves.toEqual([
+          { ...systemExercise, name, nameTranslations: benchPressNames },
+        ]);
+      },
+    );
+
+    it('keeps a user-owned name even when it matches a built-in exercise', async () => {
+      const customExercise = {
+        id: 'custom',
+        name: benchPressNames.en,
+        muscleGroup: MuscleGroup.CHEST,
+      };
+      mockExerciseRepository.find.mockResolvedValue([
+        { ...customExercise, userId: 'owner' },
+      ]);
+
+      await expect(service.findAll()).resolves.toEqual([customExercise]);
+      expect(mockExerciseRepository.find).toHaveBeenCalledWith(
+        expect.objectContaining({ select: expect.arrayContaining(['userId']) }),
+      );
+    });
+
+    it('returns revised Ukrainian wording for the historical stored name', async () => {
+      const historicalExercise = {
+        id: 'core',
+        name: 'Утримання hollow body',
+        muscleGroup: MuscleGroup.ABS,
+      };
+      mockExerciseRepository.find.mockResolvedValue([
+        { ...historicalExercise, userId: null },
+      ]);
+
+      await expect(service.findAll()).resolves.toEqual([
+        {
+          ...historicalExercise,
+          nameTranslations: {
+            en: 'Hollow Body Hold',
+            uk: 'Статичне утримання «човника» на спині',
+          },
+        },
+      ]);
+    });
+
+    it('provides both languages for every seeded exercise', async () => {
+      mockExerciseRepository.find.mockResolvedValue(INITIAL_EXERCISES);
+
+      const exercises = await service.findAll();
+      expect(exercises).toHaveLength(INITIAL_EXERCISES.length);
+      expect(exercises).toEqual(
+        INITIAL_EXERCISES.map(({ name, muscleGroup }) =>
+          expect.objectContaining({
+            name,
+            muscleGroup,
+            nameTranslations: {
+              en: expect.stringMatching(/\S/),
+              uk: expect.stringMatching(/\p{Script=Cyrillic}/u),
+            },
+          }),
+        ),
+      );
     });
   });
 
