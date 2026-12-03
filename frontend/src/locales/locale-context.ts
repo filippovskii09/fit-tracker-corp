@@ -16,11 +16,8 @@ const dictionaries: Record<Locale, Translated<typeof DICTIONARY>> = {
   uk: ukrainianDictionary,
 };
 
-export const LocaleContext = createContext<{
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-}>({ locale: 'en', setLocale: () => {} });
+export const LocaleContext = createContext<Locale>('en');
 
-export const useLocale = () => useContext(LocaleContext);
+export const useLocale = () => ({ locale: useContext(LocaleContext) });
 
 export const useDictionary = () => dictionaries[useLocale().locale];

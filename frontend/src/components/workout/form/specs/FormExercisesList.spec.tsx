@@ -78,7 +78,7 @@ describe('FormExercisesList', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading')).toHaveLength(1);
-    expect(screen.getByText(`1 ${workoutLocales.sets}`)).toBeInTheDocument();
+    expect(screen.getByText(workoutLocales.setCount(1))).toBeInTheDocument();
     expect(screen.getByDisplayValue(0)).toBeInTheDocument();
     expect(screen.getByDisplayValue(1)).toBeInTheDocument();
   });

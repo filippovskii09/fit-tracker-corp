@@ -7,7 +7,7 @@ import { ValidationMessages } from '@src/common/messages';
 import { ExerciseEntity } from './entities/exercise.entity';
 import { INITIAL_EXERCISES } from './data/initial-exercises';
 import { CreateExerciseDto } from './dto';
-import { withExerciseTranslations } from './exercise-localization';
+import { getExerciseNameTranslations } from './exercise-localization';
 
 @Injectable()
 export class ExercisesService {
@@ -36,11 +36,11 @@ export class ExercisesService {
       select: ['id', 'name', 'muscleGroup', 'userId'],
     });
 
-    return exercises.map((exercise) => {
-      const { id, name, muscleGroup, userId } = exercise;
-      return userId
-        ? { id, name, muscleGroup }
-        : withExerciseTranslations({ id, name, muscleGroup });
+    return exercises.map(({ id, name, muscleGroup, userId }) => {
+      const nameTranslations = getExerciseNameTranslations(name, userId);
+      return nameTranslations
+        ? { id, name, muscleGroup, nameTranslations }
+        : { id, name, muscleGroup };
     });
   }
 

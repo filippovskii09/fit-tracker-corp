@@ -47,7 +47,7 @@ export const ViewExerciseCard = ({ exercise }: IViewExerciseCardProps) => {
         <div>
           <h3 className="text-xl font-bold text-white">{exerciseName}</h3>
           <span className="text-sm text-text-soft">
-            {exercise.sets.length || 0} {workoutLocales.sets}
+            {workoutLocales.setCount(exercise.sets.length)}
           </span>
         </div>
       </AccordionSummary>

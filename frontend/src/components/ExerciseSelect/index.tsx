@@ -1,7 +1,12 @@
 import { Box, Typography, Chip } from '@mui/material';
 
 import { BaseAutocomplete } from '@ui';
-import { getExerciseName, getMuscleGroup, useLocale } from '@locales';
+import {
+  getExerciseName,
+  getMuscleGroup,
+  useDictionary,
+  useLocale,
+} from '@locales';
 import type { IExerciseSelectProps } from './types';
 import { useGetAllExercises } from './queries';
 
@@ -11,6 +16,7 @@ export const ExerciseSelect = ({
 }: IExerciseSelectProps) => {
   const { data: exercises = [], isLoading } = useGetAllExercises();
   const { locale } = useLocale();
+  const { searchExercise } = useDictionary().workout.create;
   return (
     <BaseAutocomplete
       disabled={disabled || isLoading}
@@ -66,7 +72,7 @@ export const ExerciseSelect = ({
         }
       }}
       loading={isLoading}
-      label={locale === 'uk' ? 'Знайти вправу' : 'Find Exercise'}
+      label={searchExercise}
     />
   );
 };

@@ -1,7 +1,7 @@
 import { Autocomplete, TextField, Paper } from '@mui/material';
 import type { AutocompleteProps } from '@mui/material';
 
-import { useLocale } from '@locales';
+import { useDictionary } from '@locales';
 
 type BaseAutocompleteProps<T> = Omit<
   AutocompleteProps<T, false, false, false>,
@@ -12,17 +12,16 @@ export const BaseAutocomplete = <T,>({
   label,
   ...props
 }: BaseAutocompleteProps<T>) => {
-  const { locale } = useLocale();
-  const ukrainian = locale === 'uk';
+  const { autocomplete } = useDictionary().common;
 
   return (
     <Autocomplete
       {...props}
-      clearText={ukrainian ? 'Очистити' : 'Clear'}
-      closeText={ukrainian ? 'Закрити' : 'Close'}
-      openText={ukrainian ? 'Відкрити' : 'Open'}
-      loadingText={ukrainian ? 'Завантаження…' : 'Loading…'}
-      noOptionsText={ukrainian ? 'Нічого не знайдено' : 'No options'}
+      clearText={autocomplete.clear}
+      closeText={autocomplete.close}
+      openText={autocomplete.open}
+      loadingText={autocomplete.loading}
+      noOptionsText={autocomplete.empty}
       PaperComponent={(paperProps) => (
         <Paper
           {...paperProps}
@@ -39,9 +38,7 @@ export const BaseAutocomplete = <T,>({
         <TextField
           {...params}
           label={label}
-          placeholder={
-            ukrainian ? 'Введіть текст для пошуку…' : 'Type to search...'
-          }
+          placeholder={autocomplete.placeholder}
         />
       )}
     />

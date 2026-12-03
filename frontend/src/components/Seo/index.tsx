@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+
+import { useLocale } from '@locales';
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -44,6 +46,8 @@ export const Seo = ({
   path,
   noIndex = false,
 }: SeoProps) => {
+  const { locale } = useLocale();
+
   useEffect(() => {
     const canonicalUrl = `${window.location.origin}${path || window.location.pathname}`;
     const socialImageUrl = `${window.location.origin}${SOCIAL_IMAGE_PATH}`;
@@ -71,6 +75,20 @@ export const Seo = ({
       SITE_NAME,
     );
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+    upsertMeta(
+      'meta[property="og:locale"]',
+      'property',
+      'og:locale',
+      locale === 'uk' ? 'uk_UA' : 'en_US',
+    );
+    upsertMeta(
+      'meta[property="og:image:alt"]',
+      'property',
+      'og:image:alt',
+      locale === 'uk'
+        ? 'Календар тренувань Fit Tracker Corp'
+        : 'Fit Tracker Corp workout dashboard',
+    );
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta(
       'meta[property="og:description"]',
@@ -104,7 +122,7 @@ export const Seo = ({
       'twitter:image',
       socialImageUrl,
     );
-  }, [description, noIndex, path, title]);
+  }, [description, locale, noIndex, path, title]);
 
   return null;
 };

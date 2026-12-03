@@ -17,7 +17,7 @@ export const CalendarGrid = ({
   const { locale } = useLocale();
   const weekdays =
     locale === 'uk'
-      ? ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
+      ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд']
       : WEEK_DAYS.map((day) => day.slice(0, 3));
 
   return (

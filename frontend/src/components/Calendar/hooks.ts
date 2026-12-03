@@ -40,10 +40,10 @@ export const useCalendar = (workouts: WorkoutPreview[]) => {
     [daysInMonth],
   );
 
-  const indexOfFirstDayInMonth = useMemo(
-    () => new Date(year, currentMonthIndex, 1).getDay() + 1,
-    [year, currentMonthIndex],
-  );
+  const indexOfFirstDayInMonth = useMemo(() => {
+    const weekday = new Date(year, currentMonthIndex, 1).getDay();
+    return locale === 'uk' ? ((weekday + 6) % 7) + 1 : weekday + 1;
+  }, [year, currentMonthIndex, locale]);
 
   const backToday = () => {
     setViewDate(now);

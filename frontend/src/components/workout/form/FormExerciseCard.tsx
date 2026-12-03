@@ -27,7 +27,7 @@ export const FormExerciseCard = ({
             {getExerciseName(exercise, locale)}
           </h3>
           <span className="text-sm text-text-soft">
-            {sets?.length} {workoutLocales.sets}
+            {workoutLocales.setCount(sets.length)}
           </span>
         </div>
         <IconButton

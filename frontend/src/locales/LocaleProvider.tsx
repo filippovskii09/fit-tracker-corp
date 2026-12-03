@@ -3,27 +3,29 @@ import type { PropsWithChildren } from 'react';
 
 import { LocaleContext, type Locale } from './locale-context';
 
-const storageKey = 'fit-tracker-locale';
+const readBrowserLocale = (): Locale => {
+  for (const preference of [...navigator.languages, navigator.language]) {
+    const language = preference.toLowerCase().split('-')[0];
+    if (language === 'en' || language === 'uk') return language;
+  }
 
-const readLocale = (): Locale => {
-  const savedLocale = localStorage.getItem(storageKey);
-
-  if (savedLocale === 'en' || savedLocale === 'uk') return savedLocale;
-
-  return navigator.language.toLowerCase().split('-')[0] === 'uk' ? 'uk' : 'en';
+  return 'en';
 };
 
 export const LocaleProvider = ({ children }: PropsWithChildren) => {
-  const [locale, setLocale] = useState<Locale>(readLocale);
+  const [locale, setLocale] = useState(readBrowserLocale);
+
+  useEffect(() => {
+    const updateLocale = () => setLocale(readBrowserLocale());
+    window.addEventListener('languagechange', updateLocale);
+    return () => window.removeEventListener('languagechange', updateLocale);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    localStorage.setItem(storageKey, locale);
   }, [locale]);
 
   return (
-    <LocaleContext.Provider value={{ locale, setLocale }}>
-      {children}
-    </LocaleContext.Provider>
+    <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>
   );
 };

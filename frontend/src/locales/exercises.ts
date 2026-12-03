@@ -21,4 +21,4 @@ export const getExerciseName = (
 export const getMuscleGroup = (
   group: keyof typeof muscleGroups,
   locale: Locale,
-) => (locale === 'uk' ? muscleGroups[group] : group);
+) => (locale === 'uk' ? (muscleGroups[group] ?? group) : group);
